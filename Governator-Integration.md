@@ -83,4 +83,4 @@ public void run(final HelloWorldConfiguration configuration, final Environment e
 }
 ```
 
-Alternatively (and more idiomatic with dropwizard-guice), we can leverage [ManagedInstaller](https://github.com/xvik/dropwizard-guicey/blob/master/src/main/java/ru/vyarus/dropwizard/guice/module/installer/feature/ManagedInstaller.java) to either manually register or package-scan for our `ManagedGovernator` class. Refer to the main [README](https://github.com/xvik/dropwizard-guicey/blob/master/README.md) for details on utilizing this feature.
+Alternatively (and more idiomatic with dropwizard-guicey), we can leverage [ManagedInstaller](https://github.com/xvik/dropwizard-guicey/blob/master/src/main/java/ru/vyarus/dropwizard/guice/module/installer/feature/ManagedInstaller.java) to either manually register or package-scan for our `ManagedGovernator` class. Refer to the main [README](https://github.com/xvik/dropwizard-guicey/blob/master/README.md) for details on utilizing this feature.
