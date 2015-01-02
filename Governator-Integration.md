@@ -71,7 +71,7 @@ public class ManagedGovernator implements Managed {
 
 ```
 
-With dropwizard-guicey, the `GuiceBundle.getInjector().getInstance(LifecycleManager.class)` returns an instance of the `Injector` the bundle created from our `GovernatorInjectorFactory` above at a point in the overall Guice lifecycle where `LifecycleManager.start()` may still be called. This is important to note as an advantage to dropwizard-guice, because other Dropwizard/Guice integration implementations are known not to behave this way (thereby preventing full use of Governator with those implementations).
+With dropwizard-guicey, the `GuiceBundle.getInjector().getInstance(LifecycleManager.class)` returns an instance of the `Injector` the bundle created from our `GovernatorInjectorFactory` above at a point in the overall Guice lifecycle where `LifecycleManager.start()` may still be called. This is important to note as an advantage to dropwizard-guicey, because other Dropwizard/Guice integration implementations are known not to behave this way (thereby preventing full use of Governator with those implementations).
 
 ### Configuring Dropwizard
 Now that we have our `ManagedGovernator`, we can configure Dropwizard to manage it. This will ensure that the `LifecycleManager.start()` and `LifecycleManager.close()` methods are called at the appropriate time in Dropwizard's lifecycle. This enables all sorts of [Governator goodies](https://github.com/Netflix/governator/wiki/Lifecycle-Management).
