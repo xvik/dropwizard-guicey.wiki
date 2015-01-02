@@ -6,7 +6,7 @@ First, we need to include the Netflix Governator dependency within our project. 
 
 ```groovy
 dependencies {
-    compile "org.segfly:dropwizard-guicey:${dwGuiceyVersion}"
+    compile "ru.vyarus:dropwizard-guicey:${dwGuiceyVersion}"
     compile "com.netflix.governator:governator:${governatorVersion}"
 }
 ```
