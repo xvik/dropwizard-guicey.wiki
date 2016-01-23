@@ -1,5 +1,57 @@
 Page describes how to configure [dropwizard authentication](http://www.dropwizard.io/manual/auth.html) with guice support.
 
+# for Dropwizard 0.9
+
+```java
+@Provider
+class OAuthDynamicFeature extends AuthDynamicFeature {
+
+    @Inject
+    OAuthDynamicFeature(OAuthAuthenticator authenticator, OAuthAuthorizer authorizer, Environment environment) {
+        super(new OAuthCredentialAuthFilter.Builder<User>()
+                .setAuthenticator(authenticator)
+                .setAuthorizer(authorizer)
+                .setPrefix("Bearer")
+                .buildAuthFilter())
+
+        environment.jersey().register(RolesAllowedDynamicFeature.class)
+        environment.jersey().register(new AuthValueFactoryProvider.Binder(User.class))
+    }
+
+    // may be external class (internal for simplicity)
+    @Singleton
+    public static class OAuthAuthenticator implements Authenticator<String, User> {
+
+        @Override
+        Optional<User> authenticate(String credentials) throws AuthenticationException {
+            return Optional.fromNullable(credentials == "valid" ? new User(name: "valid") : null)
+        }
+    }
+
+    // may be external class (internal for simplicity)
+    @Singleton
+    public static class OAuthAuthorizer implements Authorizer<User> {
+        @Override
+        public boolean authorize(User user, String role) {
+            return user.getName().equals("good-guy") && role.equals("ADMIN");
+        }
+    }   
+}
+```
+
+If auto configuration is enabled, then class will be resolved and installed automatically.
+For manual mode:
+
+```java
+bootstrap.addBundle(GuiceBundle.<TestConfiguration> builder()
+                .installers(JerseyProviderInstaller.class, ResourceInstaller.class)
+                .extensions(OAuthDynamicFeature.class, MySecuredResource.class)
+                .build()
+        );
+```
+
+# for Dropwizard 0.8
+
 ## Basic cases
 
 The only thing which really need to be guice-aware is your custom [authenticator](http://www.dropwizard.io/manual/auth.html#authenticators):
