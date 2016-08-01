@@ -195,6 +195,8 @@ All installers and extensions operations (except jersey related features) perfor
 
 Jersey starts after dropwizard bundles processing and so after GuiceBundle execution. This time is tracked as (overall) guicey time. Here guicey register required HK bindings and (some hk beans in guice) and executes jersey installers (installers implement JerseyInstaller) to process jersey specific features. For example, all resources and jersey extensions installed here (because requires hk specific bindings).
 
+Note that installation time (`2 jersey extensions installed in 660.9 μs`) is so tiny just because empty resources (without methods) were used. In real application installation time will be bigger.
+
 #### Remaining
 
 ```
