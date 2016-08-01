@@ -1,14 +1,16 @@
 # Metrics
 
-During startup guicey records startup metrics and remembers all details of configuration process. All this information is available through GuiceyConfigurationInfo bean in guice context.
+During startup guicey records startup metrics and remembers all details of configuration process. All this information is available through [GuiceyConfigurationInfo](https://github.com/xvik/dropwizard-guicey/blob/master/src/main/java/ru/vyarus/dropwizard/guice/module/GuiceyConfigurationInfo.java) bean in guice context.
 
 # Diagnostic 
 
 Default diagnostic info rendering is provided to assist configuration problems resolution and better guicey internals understanding.
 
-The simplest way to enable diagnostic reporting is using bundle **.printDiagnosticInfo()** method. This registers DiagnosticBundle with default reporting configuration. Bundle could be registered directly in order to customize output.
+The simplest way to enable diagnostic reporting is using bundle **.printDiagnosticInfo()** option. This registers [DiagnosticBundle](https://github.com/xvik/dropwizard-guicey/blob/master/src/main/java/ru/vyarus/dropwizard/guice/module/context/debug/DiagnosticBundle.java) with default reporting configuration. Bundle could be registered directly in order to customize output.
 
 # Example output
+
+When **.printDiagnosticInfo()** enabled, the following kind of logs will be printed after server startup:
 
 ```
 INFO  [2016-07-31 21:52:41,203] ru.vyarus.dropwizard.guice.module.context.debug.DiagnosticReporter: Startup stats = 
@@ -116,7 +118,7 @@ Default reporting contains 3 sections:
     GUICEY started in 445.1 ms
 ```
 
-Overall guicey time measured: GuiceBundle methods and Hk part (started after).
+Overall guicey time measured: GuiceBundle methods plus part of Hk configuration time (hk started after bundle).
 All items below represent guicey time detalization. Items always detail time of direct parent.
 
 Most of this time actually spent on class loading. For example, report above represent [test](https://github.com/xvik/dropwizard-guicey/blob/master/src/test/groovy/ru/vyarus/dropwizard/guice/config/debug/DiagnosticBundleTest.groovy) direct execution. 
@@ -241,7 +243,7 @@ The following markers used:
         GuiceRestrictedConfigBundle  (r.v.d.g.support.util)     *LOOKUP
 ```
 
-All registered bundles shown as tree (to indicate transitive bundles).
+All registered bundles are shown as a tree (to indicate transitive bundles).
 
 The following markers used:
 * LOOKUP - bundle resolved with bundle lookup mechanism
@@ -260,7 +262,7 @@ The following markers used:
 
 Shows used installers (only installers which install extensions) and installed extensions. 
 
-Both installers and extensions are shown in processing order (sorted according to @Order annotations).
+Both installers and extensions are shown in the processing order (sorted according to @Order annotations).
 
 The following markers used:
 * SCAN - item from classpath scan (even if extension or installer were registered manually also to indicate item presence in classpath scan)
@@ -285,14 +287,18 @@ All registered guice modules.
 
 Configuration tree is useful to understand from where configuration items come from.
 
-Note that tree doesn't show duplicate registrations, only actually used registrations.
+Note that tree doesn't show duplicate registrations (disabled fro default reporting), only actually used registrations.
 
-Also, installer disables are shown.
+Also, installer disables are shown like:
+
+```
+    ├── -disable   LifeCycleInstaller           (r.v.d.g.m.i.feature) 
+```
 
 # Re-using
 
 Diagnostic info rendering may be used for custom rendering (showing in web page or some other staff).
 Rendering is performed with 3 beans, available for injection (when bundle registered):
-* [StatsRenderer](https://github.com/xvik/dropwizard-guicey/blob/master/src/main/java/ru/vyarus/dropwizard/guice/module/context/debug/stat/StatsRenderer.java)
-* [DiagnosticRenderer](https://github.com/xvik/dropwizard-guicey/blob/master/src/main/java/ru/vyarus/dropwizard/guice/module/context/debug/diagnostic/DiagnosticRenderer.java)
-* [ContextTreeRenderer](https://github.com/xvik/dropwizard-guicey/blob/master/src/main/java/ru/vyarus/dropwizard/guice/module/context/debug/tree/ContextTreeRenderer.java) 
+* [StatsRenderer](https://github.com/xvik/dropwizard-guicey/blob/master/src/main/java/ru/vyarus/dropwizard/guice/module/context/debug/report/stat/StatsRenderer.java)
+* [DiagnosticRenderer](https://github.com/xvik/dropwizard-guicey/blob/master/src/main/java/ru/vyarus/dropwizard/guice/module/context/debug/report/diagnostic/DiagnosticRenderer.java)
+* [ContextTreeRenderer](https://github.com/xvik/dropwizard-guicey/blob/master/src/main/java/ru/vyarus/dropwizard/guice/module/context/debug/report/tree/ContextTreeRenderer.java) 
