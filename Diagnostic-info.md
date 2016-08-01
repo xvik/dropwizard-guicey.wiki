@@ -13,71 +13,72 @@ The simplest way to enable diagnostic reporting is using bundle **.printDiagnost
 When **.printDiagnosticInfo()** enabled, the following kind of logs will be printed after server startup:
 
 ```
-INFO  [2016-07-31 21:52:41,203] ru.vyarus.dropwizard.guice.module.context.debug.DiagnosticReporter: Startup stats = 
+INFO  [2016-08-01 21:22:50,898] ru.vyarus.dropwizard.guice.module.context.debug.report.DiagnosticReporter: Startup stats = 
 
-    GUICEY started in 445.1 ms
+    GUICEY started in 453.3 ms
     │   
-    ├── [0,90%] CLASSPATH scanned in 4.825 ms
+    ├── [0,88%] CLASSPATH scanned in 4.282 ms
     │   ├── scanned 5 classes
     │   └── recognized 4 classes (80% of scanned)
     │   
-    ├── [4,5%] COMMANDS processed in 20.19 ms
+    ├── [4,2%] COMMANDS processed in 19.10 ms
     │   └── registered 2 commands
     │   
-    ├── [6,5%] BUNDLES processed in 29.31 ms
-    │   ├── 2 resolved in 7.315 ms
+    ├── [6,4%] BUNDLES processed in 29.72 ms
+    │   ├── 2 resolved in 8.149 ms
     │   └── 6 processed
     │   
-    ├── [85%] INJECTOR created in 380.0 ms
-    │   ├── installers prepared in 11.01 ms
+    ├── [86%] INJECTOR created in 390.3 ms
+    │   ├── installers prepared in 13.79 ms
     │   │   
-    │   ├── extensions recognized in 5.779 ms
+    │   ├── extensions recognized in 9.259 ms
     │   │   ├── using 11 installers
     │   │   └── from 7 classes
     │   │   
-    │   └── 3 extensions installed in 4.651 ms
+    │   └── 3 extensions installed in 4.188 ms
     │   
-    ├── [1,6%] HK bridged in 7.200 ms
+    ├── [1,3%] HK bridged in 6.583 ms
     │   ├── using 2 jersey installers
-    │   └── 2 jersey extensions installed in 709.1 μs
+    │   └── 2 jersey extensions installed in 660.9 μs
     │   
     └── [1,1%] remaining 5 ms
 
-INFO  [2016-07-31 21:52:41,206] ru.vyarus.dropwizard.guice.module.context.debug.DiagnosticReporter: Configuration diagnostic info = 
+INFO  [2016-08-01 21:22:50,901] ru.vyarus.dropwizard.guice.module.context.debug.report.DiagnosticReporter: Configuration diagnostic info = 
 
     COMMANDS = 
         Cli                          (r.v.d.g.d.s.features)     *SCAN
-        EnvCommand                   (r.v.d.g.d.s.features)     *SCAN,GUICE_ENABLED
+        EnvCommand                   (r.v.d.g.d.s.features)     *SCAN, GUICE_ENABLED
 
 
     BUNDLES = 
         CoreInstallersBundle         (r.v.d.g.m.installer)      
-        FooBundle                    (r.v.d.g.d.s.bundle)       
-            FooBundleRelativeBundle      (r.v.d.g.d.s.bundle)       
-        HK2DebugBundle               (r.v.d.g.m.j.debug)        *LOOKUP
+        Foo2Bundle                   (r.v.d.g.d.s.bundle)       
+            FooBundleRelative2Bundle     (r.v.d.g.d.s.bundle)       
+        HK2DebugBundle               (r.v.d.g.m.j.debug)        *LOOKUP, REG(2)
         DiagnosticBundle             (r.v.d.g.m.c.debug)        
         GuiceRestrictedConfigBundle  (r.v.d.g.support.util)     *LOOKUP
 
 
     INSTALLERS and EXTENSIONS in processing order = 
-        jerseyfeature        (r.v.d.g.m.i.f.j.JerseyFeatureInstaller) 
+        jerseyfeature        (r.v.d.g.m.i.f.j.JerseyFeatureInstaller) *REG(2)
             HK2DebugFeature              (r.v.d.g.m.j.d.service)    
         resource             (r.v.d.g.m.i.f.j.ResourceInstaller)    
-            FooBundleResource            (r.v.d.g.d.s.bundle)       
+            FooBundleResource            (r.v.d.g.d.s.bundle)       *REG(3)
             FooResource                  (r.v.d.g.d.s.features)     *SCAN
 
 
     GUICE MODULES = 
-        FooModule                    (r.v.d.g.d.s.features)     
+        FooModule                    (r.v.d.g.d.s.features)     *REG(2)
         FooBundleModule              (r.v.d.g.d.s.bundle)       
         HK2DebugModule               (r.v.d.g.m.j.d.HK2DebugBundle) 
         DiagnosticModule             (r.v.d.g.m.c.d.DiagnosticBundle) 
         GRestrictModule              (r.v.d.g.s.u.GuiceRestrictedConfigBundle) 
         GuiceSupportModule           (r.v.d.guice.module)       
 
-INFO  [2016-07-31 21:52:41,214] ru.vyarus.dropwizard.guice.module.context.debug.DiagnosticReporter: Configuration context tree = 
+INFO  [2016-08-01 21:22:50,909] ru.vyarus.dropwizard.guice.module.context.debug.report.DiagnosticReporter: Configuration context tree = 
 
     APPLICATION
+    ├── extension  FooBundleResource            (r.v.d.g.d.s.bundle)       
     ├── module     FooModule                    (r.v.d.g.d.s.features)     
     ├── module     GuiceSupportModule           (r.v.d.guice.module)       
     ├── -disable   LifeCycleInstaller           (r.v.d.g.m.i.feature)      
@@ -86,12 +87,16 @@ INFO  [2016-07-31 21:52:41,214] ru.vyarus.dropwizard.guice.module.context.debug.
     │   ├── installer  JerseyFeatureInstaller       (r.v.d.g.m.i.f.jersey)     
     │   └── installer  ResourceInstaller            (r.v.d.g.m.i.f.jersey)     
     │   
-    ├── FooBundle                    (r.v.d.g.d.s.bundle)       
-    │   ├── extension  FooBundleResource            (r.v.d.g.d.s.bundle)       
+    ├── Foo2Bundle                   (r.v.d.g.d.s.bundle)       
+    │   ├── extension  FooBundleResource            (r.v.d.g.d.s.bundle)       *IGNORED
     │   ├── module     FooBundleModule              (r.v.d.g.d.s.bundle)       
-    │   └── -disable   ManagedInstaller             (r.v.d.g.m.i.feature)      
+    │   ├── -disable   ManagedInstaller             (r.v.d.g.m.i.feature)      
+    │   │   
+    │   └── FooBundleRelative2Bundle     (r.v.d.g.d.s.bundle)       
+    │       └── module     FooModule                    (r.v.d.g.d.s.features)     *IGNORED
     │   
     ├── HK2DebugBundle               (r.v.d.g.m.j.debug)        
+    │   ├── installer  JerseyFeatureInstaller       (r.v.d.g.m.i.f.jersey)     *IGNORED
     │   ├── extension  HK2DebugFeature              (r.v.d.g.m.j.d.service)    
     │   └── module     HK2DebugModule               (r.v.d.g.m.j.d.HK2DebugBundle) 
     │   
@@ -99,6 +104,7 @@ INFO  [2016-07-31 21:52:41,214] ru.vyarus.dropwizard.guice.module.context.debug.
     │   └── module     DiagnosticModule             (r.v.d.g.m.c.d.DiagnosticBundle) 
     │   
     ├── BUNDLES LOOKUP
+    │   ├── HK2DebugBundle               (r.v.d.g.m.j.debug)        *IGNORED
     │   │   
     │   └── GuiceRestrictedConfigBundle  (r.v.d.g.support.util)     
     │       └── module     GRestrictModule              (r.v.d.g.s.u.GuiceRestrictedConfigBundle) 
@@ -110,12 +116,12 @@ INFO  [2016-07-31 21:52:41,214] ru.vyarus.dropwizard.guice.module.context.debug.
 Default reporting contains 3 sections:
 * How guicey spent time
 * What was configured
-* Where configuration items come from
+* From where configuration items come from
 
 ## Startup timings
 
 ```
-    GUICEY started in 445.1 ms
+    GUICEY started in 453.3 ms
 ```
 
 Overall guicey time measured: GuiceBundle methods plus part of Hk configuration time (hk started after bundle).
@@ -127,7 +133,7 @@ But when this test executed as part of suit time become  `GUICEY started in 52.9
 #### Classpath scan
 
 ```
-    ├── [0,90%] CLASSPATH scanned in 4.825 ms
+    ├── [0,88%] CLASSPATH scanned in 4.282 ms
     │   ├── scanned 5 classes
     │   └── recognized 4 classes (80% of scanned)
 ```
@@ -139,7 +145,7 @@ Classpath scan performed just once. Represents only time spent resolving all cla
 #### Commands
 
 ```
-    ├── [4,5%] COMMANDS processed in 20.19 ms
+    ├── [4,2%] COMMANDS processed in 19.10 ms
     │   └── registered 2 commands
 ```
 
@@ -148,46 +154,46 @@ Commands time includes time spent on commands search (in classes from classpath 
 #### Bundles
 
 ```
-    ├── [6,5%] BUNDLES processed in 29.31 ms
-    │   ├── 2 resolved in 7.315 ms
+    ├── [6,4%] BUNDLES processed in 29.72 ms
+    │   ├── 2 resolved in 8.149 ms
     │   └── 6 processed
 ```
 
 Bundles time includes bundles lookup time (if not .disableBundleLookup()), dropwizard bunles lookup (if .configureFromDropwizardBundles()) and bundles execution.
 
-`2 resolved in 7.315 ms` indicated bundles resolved with guicey bundle lookup or from dropwizard bundles.
+`2 resolved in 8.149 ms` indicated bundles resolved with guicey bundle lookup or from dropwizard bundles.
 `6 processed` - overall processed bundles (all registered bundles, including just resolved).
 
 #### Injector
 
 ```
-    ├── [85%] INJECTOR created in 380.0 ms
-    │   ├── installers prepared in 11.01 ms
+    ├── [86%] INJECTOR created in 390.3 ms
+    │   ├── installers prepared in 13.79 ms
     │   │   
-    │   ├── extensions recognized in 5.779 ms
+    │   ├── extensions recognized in 9.259 ms
     │   │   ├── using 11 installers
     │   │   └── from 7 classes
     │   │   
-    │   └── 3 extensions installed in 4.651 ms
+    │   └── 3 extensions installed in 4.188 ms
 ```
 
 All installers and extensions operations (except jersey related features) performed inside of guice module and so included into overall injector creation time.
 
-`installers prepared in 11.01 ms` include installers search in classpath (if scan enabled), instantiation and preparing for usage (remove duplicates, sort).
+`installers prepared in 13.79 ms` include installers search in classpath (if scan enabled), instantiation and preparing for usage (remove duplicates, sort).
 
-`extensions recognized in 5.779 ms` - all manually configured extensions and all classes from classpath scan (`from 7 classes`) are recognized by all registered installers (`using 11 installers`) using installer match method. Recognized installers bound to guice context (or custom action performed for binding installers).
+`extensions recognized in 9.259 ms` - all manually configured extensions and all classes from classpath scan (`from 7 classes`) are recognized by all registered installers (`using 11 installers`) using installer match method. Recognized installers bound to guice context (or custom action performed for binding installers).
 
-`3 extensions installed in 4.651 ms` - all recognized extensions are installed with installers install methods.
+`3 extensions installed in 4.188 ms` - all recognized extensions are installed with installers install methods.
 
 #### HK
 
 ```
-    ├── [1,6%] HK bridged in 7.200 ms
+    ├── [1,3%] HK bridged in 6.583 ms
     │   ├── using 2 jersey installers
-    │   └── 2 jersey extensions installed in 709.1 μs
+    │   └── 2 jersey extensions installed in 660.9 μs
 ```
 
-Jersey starts after dropwizard bundles processing and so after GuiceBundle execution. Stil this time is tracked as (overall) guicey time. Here guicey register required HK bindings and (some hk beans in guice) and executes jersey installers (installers implement JerseyInstaller) to process jersey specific features. For example, all resources and jersey extensions installed here (becuase requires hk specific bindings).
+Jersey starts after dropwizard bundles processing and so after GuiceBundle execution. This time is tracked as (overall) guicey time. Here guicey register required HK bindings and (some hk beans in guice) and executes jersey installers (installers implement JerseyInstaller) to process jersey specific features. For example, all resources and jersey extensions installed here (because requires hk specific bindings).
 
 #### Remaining
 
@@ -208,6 +214,10 @@ CoreInstallersBundle         (r.v.d.g.m.installer)
 ```
 
 Assumed that all classes in application will be uniquely identifiable by name and package info shown just to be able to understand exact class location. Logback shrinker used.
+
+Report also indicates duplicate registrations by REG(N) marker, where N - amount of installations (ignored installations will be visible in configuration tree). Counted:
+* item registration in different places (e.g. different bundles)
+* duplicate registrations in simgle place (e.g. `.extensions(MyExt.class, MyExt.class)`)
 
 #### General
 
@@ -236,9 +246,9 @@ The following markers used:
 ```
     BUNDLES = 
         CoreInstallersBundle         (r.v.d.g.m.installer)      
-        FooBundle                    (r.v.d.g.d.s.bundle)       
-            FooBundleRelativeBundle      (r.v.d.g.d.s.bundle)       
-        HK2DebugBundle               (r.v.d.g.m.j.debug)        *LOOKUP
+        Foo2Bundle                   (r.v.d.g.d.s.bundle)       
+            FooBundleRelative2Bundle     (r.v.d.g.d.s.bundle)       
+        HK2DebugBundle               (r.v.d.g.m.j.debug)        *LOOKUP, REG(2)
         DiagnosticBundle             (r.v.d.g.m.c.debug)        
         GuiceRestrictedConfigBundle  (r.v.d.g.support.util)     *LOOKUP
 ```
@@ -253,10 +263,10 @@ The following markers used:
 
 ```
     INSTALLERS and EXTENSIONS in processing order = 
-        jerseyfeature        (r.v.d.g.m.i.f.j.JerseyFeatureInstaller) 
+        jerseyfeature        (r.v.d.g.m.i.f.j.JerseyFeatureInstaller) *REG(2)
             HK2DebugFeature              (r.v.d.g.m.j.d.service)    
         resource             (r.v.d.g.m.i.f.j.ResourceInstaller)    
-            FooBundleResource            (r.v.d.g.d.s.bundle)       
+            FooBundleResource            (r.v.d.g.d.s.bundle)       *REG(3)
             FooResource                  (r.v.d.g.d.s.features)     *SCAN
 ```
 
@@ -273,12 +283,12 @@ The following markers used:
 
 ```
     GUICE MODULES = 
-        FooModule                    (r.v.d.g.d.s.features)     
+        FooModule                    (r.v.d.g.d.s.features)     *REG(2)
         FooBundleModule              (r.v.d.g.d.s.bundle)       
         HK2DebugModule               (r.v.d.g.m.j.d.HK2DebugBundle) 
         DiagnosticModule             (r.v.d.g.m.c.d.DiagnosticBundle) 
         GRestrictModule              (r.v.d.g.s.u.GuiceRestrictedConfigBundle) 
-        GuiceSupportModule           (r.v.d.guice.module)   
+        GuiceSupportModule           (r.v.d.guice.module)  
 ```
 
 All registered guice modules.
@@ -287,13 +297,20 @@ All registered guice modules.
 
 Configuration tree is useful to understand from where configuration items come from.
 
-Note that tree doesn't show duplicate registrations (disabled fro default reporting), only actually used registrations.
-
-Also, installer disables are shown like:
+Installer disables are shown like:
 
 ```
     ├── -disable   LifeCycleInstaller           (r.v.d.g.m.i.feature) 
 ```
+
+Duplicate registrations (ignored by guicey) are shown like:
+
+```
+    │   ├── extension  FooBundleResource            (r.v.d.g.d.s.bundle)       *IGNORED
+```
+
+If number in configuration report (e.g.REG(3)) doesn't match registration appearances, then item registered
+multiple times in one of this places.
 
 # Re-using
 
