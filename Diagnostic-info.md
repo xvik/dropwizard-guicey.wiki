@@ -142,6 +142,8 @@ Classpath scan performed just once. Represents only time spent resolving all cla
 
 `scanned 5 classes` means that 5 classed were found (overall) in configured packages. `recognized 4 classes` Show effectiveness of classpath scanning (how many classes were actually used as installer, extension or command).
 
+NOTE: classpath scan time will be obviously bigger for larger classes count. But most of this time are actually class loading time. If you use all these classes then they will be loaded in any case. If you disable classpath scan to save time then this time move to other some place (for example, to injector creation). 
+
 #### Commands
 
 ```
