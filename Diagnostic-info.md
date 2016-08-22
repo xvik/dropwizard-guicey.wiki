@@ -93,10 +93,6 @@ INFO  [2016-08-01 21:22:50,909] ru.vyarus.dropwizard.guice.module.context.debug.
     ├── module     GuiceSupportModule           (r.v.d.guice.module)       
     ├── -disable   LifeCycleInstaller           (r.v.d.g.m.i.feature)      
     │   
-    ├── CoreInstallersBundle         (r.v.d.g.m.installer)      
-    │   ├── installer  JerseyFeatureInstaller       (r.v.d.g.m.i.f.jersey)     
-    │   └── installer  ResourceInstaller            (r.v.d.g.m.i.f.jersey)     
-    │   
     ├── Foo2Bundle                   (r.v.d.g.d.s.bundle)       
     │   ├── extension  FooBundleResource            (r.v.d.g.d.s.bundle)       *IGNORED
     │   ├── module     FooBundleModule              (r.v.d.g.d.s.bundle)       
@@ -106,12 +102,16 @@ INFO  [2016-08-01 21:22:50,909] ru.vyarus.dropwizard.guice.module.context.debug.
     │       └── module     FooModule                    (r.v.d.g.d.s.features)     *IGNORED
     │   
     ├── HK2DebugBundle               (r.v.d.g.m.j.debug)        
-    │   ├── installer  JerseyFeatureInstaller       (r.v.d.g.m.i.f.jersey)     *IGNORED
+    │   ├── installer  JerseyFeatureInstaller       (r.v.d.g.m.i.f.jersey)     
     │   ├── extension  HK2DebugFeature              (r.v.d.g.m.j.d.service)    
     │   └── module     HK2DebugModule               (r.v.d.g.m.j.d.HK2DebugBundle) 
     │   
     ├── DiagnosticBundle             (r.v.d.g.m.c.debug)        
     │   └── module     DiagnosticModule             (r.v.d.g.m.c.d.DiagnosticBundle) 
+    │   
+    ├── CoreInstallersBundle         (r.v.d.g.m.installer)      
+    │   ├── installer  JerseyFeatureInstaller       (r.v.d.g.m.i.f.jersey)     *IGNORED
+    │   └── installer  ResourceInstaller            (r.v.d.g.m.i.f.jersey)     
     │   
     ├── BUNDLES LOOKUP
     │   ├── HK2DebugBundle               (r.v.d.g.m.j.debug)        *IGNORED
@@ -120,7 +120,7 @@ INFO  [2016-08-01 21:22:50,909] ru.vyarus.dropwizard.guice.module.context.debug.
     │       └── module     GRestrictModule              (r.v.d.g.s.u.GuiceRestrictedConfigBundle) 
     │   
     └── CLASSPATH SCAN
-        └── extension  FooResource                  (r.v.d.g.d.s.features)     
+        └── extension  FooResource                  (r.v.d.g.d.s.features)  
 ```
 
 Default reporting contains 4 sections:
@@ -337,6 +337,8 @@ Duplicate registrations (ignored by guicey) are shown like:
 
 If number in configuration report (e.g.REG(3)) doesn't match registration appearances, then item registered
 multiple times in one of this places.
+
+Note that CoreInstallersBundle are always below all other bundles. This is because it always registered last (to be able to disable it's registration). It doesn't affect anything other that reporting (because bundles order does not change anything except this tree).
 
 # Re-using
 
