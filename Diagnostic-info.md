@@ -43,6 +43,16 @@ INFO  [2016-08-01 21:22:50,898] ru.vyarus.dropwizard.guice.module.context.debug.
     │   
     └── [1,1%] remaining 5 ms
 
+INFO  [2016-08-01 21:22:50,901] ru.vyarus.dropwizard.guice.module.context.debug.report.DiagnosticReporter: Options = 
+
+    Guicey                    (r.v.dropwizard.guice.GuiceyOptions)
+        ScanPackages                   = [ru.vyarus.dropwizard.guice.diagnostic.support.features] *CUSTOM
+        SearchCommands                 = true                           *CUSTOM
+        UseCoreInstallers              = true                           
+        ConfigureFromDropwizardBundles = false                          
+        InjectorStage                  = PRODUCTION                     
+        GuiceFilterRegistration        = [REQUEST]         
+
 INFO  [2016-08-01 21:22:50,901] ru.vyarus.dropwizard.guice.module.context.debug.report.DiagnosticReporter: Configuration diagnostic info = 
 
     COMMANDS = 
@@ -113,8 +123,9 @@ INFO  [2016-08-01 21:22:50,909] ru.vyarus.dropwizard.guice.module.context.debug.
         └── extension  FooResource                  (r.v.d.g.d.s.features)     
 ```
 
-Default reporting contains 3 sections:
+Default reporting contains 4 sections:
 * How guicey spent time
+* What options used
 * What was configured
 * From where configuration items come from
 
@@ -206,6 +217,17 @@ Note that installation time (`2 jersey extensions installed in 660.9 μs`) is so
 ```
 
 Represent not explicitly tracked time, spent by guicey for other small operations. Shown on tree to indicate that all major parts were shown.
+
+## Used options
+
+Shows all set or requested (by application logic) options. If you use your own options here they will also be printed.
+
+Used markers:
+* CUSTOM - option value set by user
+* NOT_USED - option was set by user but never used
+
+Not used marker just indicated that option is "not yet" used. Options may be consumed lazilly by application logic, so
+it is possible that its not used at reporting time. There is no such cases with guicey options, but may be with your custom options (it all depends on usage scenario).
 
 ## Configuration diagnostic info
 
@@ -321,5 +343,52 @@ multiple times in one of this places.
 Diagnostic info rendering may be used for custom rendering (showing in web page or some other staff).
 Rendering is performed with 3 beans, available for injection (when bundle registered):
 * [StatsRenderer](https://github.com/xvik/dropwizard-guicey/blob/master/src/main/java/ru/vyarus/dropwizard/guice/module/context/debug/report/stat/StatsRenderer.java)
+* [OptionsRenderer](https://github.com/xvik/dropwizard-guicey/blob/master/src/main/java/ru/vyarus/dropwizard/guice/module/context/debug/report/option/OptionsRenderer.java)
 * [DiagnosticRenderer](https://github.com/xvik/dropwizard-guicey/blob/master/src/main/java/ru/vyarus/dropwizard/guice/module/context/debug/report/diagnostic/DiagnosticRenderer.java)
 * [ContextTreeRenderer](https://github.com/xvik/dropwizard-guicey/blob/master/src/main/java/ru/vyarus/dropwizard/guice/module/context/debug/report/tree/ContextTreeRenderer.java) 
+
+# Special mode
+
+There is a special option in GuiceBundle `.printAvailableInstallers()` for printing only installers information. It also use DiagnosticBundle, but with different configuration. Both optinos can't be used together (but it should never be required as they server different purposes).
+
+Example output:
+
+```
+INFO  [2016-08-22 00:49:33,557] ru.vyarus.dropwizard.guice.module.context.debug.report.DiagnosticReporter: Configuration diagnostic info = 
+
+    INSTALLERS in processing order = 
+        lifecycle            (r.v.d.g.m.i.f.LifeCycleInstaller)     
+        managed              (r.v.d.g.m.i.feature.ManagedInstaller) 
+        jerseyfeature        (r.v.d.g.m.i.f.j.JerseyFeatureInstaller) 
+        jerseyprovider       (r.v.d.g.m.i.f.j.p.JerseyProviderInstaller) 
+        resource             (r.v.d.g.m.i.f.j.ResourceInstaller)    
+        eagersingleton       (r.v.d.g.m.i.f.e.EagerSingletonInstaller) 
+        healthcheck          (r.v.d.g.m.i.f.h.HealthCheckInstaller) 
+        task                 (r.v.d.g.m.i.feature.TaskInstaller)    
+        plugin               (r.v.d.g.m.i.f.plugin.PluginInstaller) 
+        webservlet           (r.v.d.g.m.i.f.w.WebServletInstaller)  
+        webfilter            (r.v.d.g.m.i.f.web.WebFilterInstaller) 
+        weblistener          (r.v.d.g.m.i.f.w.l.WebListenerInstaller) 
+
+INFO  [2016-08-22 00:49:33,563] ru.vyarus.dropwizard.guice.module.context.debug.report.DiagnosticReporter: Configuration context tree = 
+
+    APPLICATION
+    │   
+    ├── WebInstallersBundle          (r.v.d.g.m.installer)      
+    │   ├── installer  WebFilterInstaller           (r.v.d.g.m.i.f.web)        
+    │   ├── installer  WebServletInstaller          (r.v.d.g.m.i.f.web)        
+    │   └── installer  WebListenerInstaller         (r.v.d.g.m.i.f.w.listener) 
+    │   
+    └── CoreInstallersBundle         (r.v.d.g.m.installer)      
+        ├── installer  LifeCycleInstaller           (r.v.d.g.m.i.feature)      
+        ├── installer  ManagedInstaller             (r.v.d.g.m.i.feature)      
+        ├── installer  JerseyFeatureInstaller       (r.v.d.g.m.i.f.jersey)     
+        ├── installer  JerseyProviderInstaller      (r.v.d.g.m.i.f.j.provider) 
+        ├── installer  ResourceInstaller            (r.v.d.g.m.i.f.jersey)     
+        ├── installer  EagerSingletonInstaller      (r.v.d.g.m.i.f.eager)      
+        ├── installer  HealthCheckInstaller         (r.v.d.g.m.i.f.health)     
+        ├── installer  TaskInstaller                (r.v.d.g.m.i.feature)      
+        └── installer  PluginInstaller              (r.v.d.g.m.i.f.plugin)     
+```
+
+Comparing to complete diagnostic, it shows all installers (even not used). In diagnostic reporting not used installers are hidden, because usually it means they are not needed.
