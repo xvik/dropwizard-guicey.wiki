@@ -38,6 +38,9 @@ void initialize(Bootstrap<TestConfiguration> bootstrap) {
     );
 }
 ```
+
+Note that auto scan is enabled and managed bean, described below, will be discovered and installed automatically (assuming its inside scanned package).
+
 ## Governator Lifecycle
 Many Governator enhancements are only available when the Governator [LifecycleManager](http://netflix.github.io/governator/javadoc/index.html?com/netflix/governator/lifecycle/LifecycleManager.html) is properly [started and closed](https://github.com/Netflix/governator/wiki/Getting-Started#just-a-bit-more) with the application. Dropwizard's [managed objects](http://dropwizard.io/manual/core.html#managed-objects) make this a simple task.
 
@@ -49,14 +52,12 @@ We first need a class to register as a managed object. Such a trivial class is n
 import io.dropwizard.lifecycle.Managed;
 import ru.vyarus.dropwizard.guice.GuiceBundle;
 import com.netflix.governator.lifecycle.LifecycleManager;
+import javax.inject.Inject;
 
 public class ManagedGovernator implements Managed {
 
+    @Inject
     private LifecycleManager manager;
-
-    public ManagedGovernator() {
-        manager = GuiceBundle.getInjector().getInstance(LifecycleManager.class);
-    }
 
     @Override
     public void start() throws Exception {
@@ -71,16 +72,6 @@ public class ManagedGovernator implements Managed {
 
 ```
 
-With dropwizard-guicey, the `GuiceBundle.getInjector()` returns an instance of the `Injector` the bundle created from our `GovernatorInjectorFactory` above at a point in the overall Guice lifecycle where `LifecycleManager.start()` may still be called. This is important to note as an advantage to dropwizard-guicey, because other Dropwizard/Guice integration implementations are known not to behave this way (thereby preventing full use of Governator with those implementations).
+Now guicey will find managed, create governator injector (using custom factory), create managed instance and register in dropwizard. This will "bind" governator lifecycle to dropwizard lifecycle.
 
-### Configuring Dropwizard
-Now that we have our `ManagedGovernator`, we can configure Dropwizard to manage it. This will ensure that the `LifecycleManager.start()` and `LifecycleManager.close()` methods are called at the appropriate time in Dropwizard's lifecycle. This enables all sorts of [Governator goodies](https://github.com/Netflix/governator/wiki/Lifecycle-Management).
-
-```java
-public void run(final HelloWorldConfiguration configuration, final Environment environment) throws IOException {
-    // Add Governator lifecycle support.
-    environment.lifecycle().manage(new ManagedGovernator());
-}
-```
-
-Alternatively (and more idiomatic with dropwizard-guicey), we can leverage [ManagedInstaller](https://github.com/xvik/dropwizard-guicey/blob/master/src/main/java/ru/vyarus/dropwizard/guice/module/installer/feature/ManagedInstaller.java) to either manually register or package-scan for our `ManagedGovernator` class. Refer to the main [README](https://github.com/xvik/dropwizard-guicey/blob/master/README.md) for details on utilizing this feature.
+Note: if you need to run this managed before or after some other dropwizard managed use guicey [@Order annotation](https://github.com/xvik/dropwizard-guicey#extension-ordering). 
