@@ -1,3 +1,5 @@
+**DEPRECATED** Documentation was moved into new [docuemntation site](http://xvik.github.io/dropwizard-guicey/4.0.1/examples/authentication/)
+
 Page describes how to configure [dropwizard authentication](http://www.dropwizard.io/manual/auth.html) with guice support.
 
 # for Dropwizard 0.9
