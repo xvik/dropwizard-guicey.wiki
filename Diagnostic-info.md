@@ -1,3 +1,5 @@
+**DEPRECATED** Documentation was moved into new [docuemntation site](http://xvik.github.io/dropwizard-guicey/4.0.1/guide/diagnostic/)
+
 # Metrics
 
 During startup guicey records startup metrics and remembers all details of configuration process. All this information is available through [GuiceyConfigurationInfo](https://github.com/xvik/dropwizard-guicey/blob/master/src/main/java/ru/vyarus/dropwizard/guice/module/GuiceyConfigurationInfo.java) bean in guice context.
