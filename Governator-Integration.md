@@ -1,3 +1,5 @@
+**DEPRECATED** Documentation was moved into new [docuemntation site](http://xvik.github.io/dropwizard-guicey/4.0.1/examples/governator/)
+
 Dropwizard-guicey supports custom [Guice Injectors](http://google.github.io/guice/api-docs/latest/javadoc/index.html?com/google/inject/Injector.html) allowing integration with 3rd-party Guice libraries that leverage custom injectors to extend Guice. This guide demonstrates how to fully integrate [Netflix Governator](https://github.com/Netflix/governator) with dropwizard-guicey including Governator lifecycle management.
 
 ## Dependencies
